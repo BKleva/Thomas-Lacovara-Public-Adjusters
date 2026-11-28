@@ -250,6 +250,27 @@
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
 
+  /* Cookie notice (shown once; dismissal is remembered in this browser) */
+  (function () {
+    var KEY = "tl-cookie-notice";
+    try { if (window.localStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: show it */ }
+    var box = document.createElement("div");
+    box.className = "cookie-notice";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie notice");
+    box.innerHTML =
+      '<p><strong>Cookies &amp; privacy.</strong> This site uses only essential functionality. Embedded Google content (maps, fonts) may set its own cookies. ' +
+      '<a href="legal.html#privacy">Learn more</a></p>' +
+      '<button type="button" class="btn btn-maroon cookie-ok">Got it</button>';
+    box.querySelector(".cookie-ok").addEventListener("click", function () {
+      try { window.localStorage.setItem(KEY, "1"); } catch (e) { /* ignore */ }
+      box.classList.remove("show");
+      setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 400);
+    });
+    document.body.appendChild(box);
+    setTimeout(function () { box.classList.add("show"); }, 900);
+  })();
+
   /* Footer year */
   var yr = document.querySelector("[data-year]");
   if (yr) yr.textContent = new Date().getFullYear();
